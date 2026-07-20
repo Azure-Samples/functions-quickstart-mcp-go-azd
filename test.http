@@ -1,0 +1,74 @@
+### Handshake with the server (every MCP client does this first)
+POST http://localhost:7071/api/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {},
+    "clientInfo": { "name": "test.http", "version": "0.1.0" }
+  }
+}
+
+### Ask the server what tools it exposes (the AI agent uses this to build its tool picker)
+POST http://localhost:7071/api/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list"
+}
+
+### Try the weather lookup tool
+POST http://localhost:7071/api/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "get_weather",
+    "arguments": { "city": "Seattle" }
+  }
+}
+
+### Save a text snippet — this writes a blob to storage
+POST http://localhost:7071/api/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "save_snippet",
+    "arguments": {
+      "name": "hello",
+      "content": "package main\n\nimport \"fmt\"\n\nfunc main() { fmt.Println(\"hello, mcp\") }\n"
+    }
+  }
+}
+
+### Read the snippet back by name
+POST http://localhost:7071/api/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "tools/call",
+  "params": {
+    "name": "get_snippet",
+    "arguments": { "name": "hello" }
+  }
+}
