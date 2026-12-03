@@ -1,0 +1,10 @@
+# This descriptor drives template package creation in the packaging pipeline.
+schemaVersion: 1
+identity: Azure.Functions.Templates.McpServerRemoteGo
+description: Create a remote MCP server with Go on Azure Functions, with Bicep infrastructure for deployment using azd.
+projects:
+- name: Azure Functions Remote MCP Server (Go)
+  shortName: functions-quickstart-go-mcp
+  root: .
+  stack: go
+  language: Go
